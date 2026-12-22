@@ -25,8 +25,8 @@ coverage/
 *.sqlite3
 *.db
 
-# Claude Code local
-.claude/settings.local.json
+# Configurações locais de ferramentas
+*.local.json
 
 # Sistema e editor
 .DS_Store
