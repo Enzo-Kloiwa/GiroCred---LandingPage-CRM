@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="csrf-token" content="{{CSRF}}">
+  <meta name="base-path" content="{{BASE}}">
+  <title>CRM | GiroCred</title>
+  <link rel="manifest" href="{{BASE}}/static/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="{{BASE}}/static/icone-192.png">
+  <meta name="theme-color" content="#E0E1E2">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="{{BASE}}/static/admin.css">
+  <script src="{{BASE}}/static/graficos.js" defer></script>
+  <script src="{{BASE}}/static/crm.js" defer></script>
+</head>
+<body class="adm">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="adm-top">
+    <div class="adm-top-inner">
+      <div class="brand">
+        <img class="brand-logo" src="/assets/img/logo-girocred.svg" alt="GiroCred" width="3690" height="778">
+        <span class="adm-tag">CRM</span>
+      </div>
+
+      <nav class="adm-nav" aria-label="Seções do CRM">
+        <button type="button" class="adm-nav-btn" aria-pressed="true" data-vista="funil">Funil</button>
+        <button type="button" class="adm-nav-btn" aria-pressed="false" data-vista="contatos">Contatos</button>
+        <button type="button" class="adm-nav-btn" aria-pressed="false" data-vista="indicadores">Indicadores</button>
+        <button type="button" class="adm-nav-btn" aria-pressed="false" data-vista="relatorios">Relatórios</button>
+        <button type="button" class="adm-nav-btn" aria-pressed="false" data-vista="titulares">Titulares <span class="nav-contador" data-contador-titulares hidden></span></button>
+        <button type="button" class="adm-nav-btn" aria-pressed="false" data-vista="parceiros" hidden>Parceiros</button>
+        <button type="button" class="adm-nav-btn" aria-pressed="false" data-vista="equipe" hidden>Equipe</button>
+        <button type="button" class="adm-nav-btn" aria-pressed="false" data-vista="auditoria" hidden>Auditoria</button>
+      </nav>
+
+      <div class="adm-busca" data-busca-wrap>
+        <label class="visually-hidden" for="busca">Buscar por nome ou protocolo</label>
+        <input class="input" id="busca" type="search" placeholder="Buscar nome ou protocolo" autocomplete="off" spellcheck="false" data-busca>
+      </div>
+
+      <div class="adm-usuario">
+        <span class="adm-usuario-nome" data-usuario>{{USUARIO}}</span>
+        <span class="adm-usuario-papel" data-papel></span>
+        <button type="button" class="btn btn-ghost btn-sm" data-sair>Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="adm-main" tabindex="-1">
+    {{AVISO_VERSAO}}<!-- Funil -->
+    <section class="vista" data-vista-painel="funil" aria-labelledby="funil-titulo">
+      <div class="adm-resumo">
+        <h1 id="funil-titulo">Funil de pedidos</h1>
+        <p class="adm-resumo-texto" data-resumo aria-live="polite">Carregando…</p>
+      </div>
+      <div class="filtros filtros-etapas" role="group" aria-label="Mostrar pedidos da etapa" data-funil-etapas></div>
+      <div class="barra-filtros">
+        <div class="filtro-datas" data-filtro-datas="funil"></div>
+        <div class="filtro-campo">
+          <label for="funil-ordem">Ordenar por</label>
+          <select class="select select-sm" id="funil-ordem" data-funil-ordem>
+            <option value="etapa">Etapa do funil</option>
+            <option value="recentes">Mais recentes primeiro</option>
+            <option value="antigos">Mais antigos primeiro</option>
+            <option value="parados">Mais tempo parados na etapa</option>
+            <option value="valor">Maior valor pedido</option>
+          </select>
+        </div>
+      </div>
+      <section class="tabela-wrap lista-wrap" aria-label="Pedidos do funil" tabindex="0" data-funil-wrap>
+        <table class="tabela funil-tabela">
+          <thead>
+            <tr>
+              <th scope="col">Cliente</th>
+              <th scope="col">Etapa</th>
+              <th scope="col" class="num">Valor pedido</th>
+              <th scope="col">Perfil</th>
+              <th scope="col">Recebido</th>
+              <th scope="col">Avisos</th>
+              <th scope="col"><span class="visually-hidden">Ações</span></th>
+            </tr>
+          </thead>
+          <tbody data-funil-linhas></tbody>
+        </table>
+      </section>
+      <div class="menu-mover" id="menu-mover" popover data-menu-mover></div>
+    </section>
+
+    <!-- Contatos -->
+    <section class="vista" data-vista-painel="contatos" aria-labelledby="cont-titulo" hidden>
+      <div class="adm-resumo">
+        <h1 id="cont-titulo">Contatos</h1>
+        <p class="adm-resumo-texto" data-cont-resumo aria-live="polite"></p>
+        <button type="button" class="btn btn-primary btn-sm adm-resumo-acao" data-nc-abrir>Cadastrar contato</button>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar por prioridade" data-cont-filtros></div>
+      <div class="barra-filtros">
+        <div class="filtro-datas" data-filtro-datas="contatos"></div>
+      </div>
+      <p class="cont-dica">Ofertas novas só para quem marcou "Aceita ofertas". Aposentados e pessoas com 60 anos ou mais: confira as regras do estado na ficha antes de ligar ou mandar mensagem. Quem ligou ou veio pessoalmente entra por "Cadastrar contato" e vira pedido sozinho quando mandar o formulário do site com o mesmo CPF.</p>
+      <section class="tabela-wrap lista-wrap" aria-label="Lista de contatos" tabindex="0">
+        <table class="tabela cont-tabela">
+          <thead>
+            <tr>
+              <th scope="col">Prioridade</th>
+              <th scope="col">Cliente</th>
+              <th scope="col">Chegou</th>
+              <th scope="col">Etapa</th>
+              <th scope="col">Contato</th>
+              <th scope="col">Ofertas</th>
+              <th scope="col"><span class="visually-hidden">Ações</span></th>
+            </tr>
+          </thead>
+          <tbody data-cont-linhas></tbody>
+        </table>
+      </section>
+    </section>
+
+    <!-- Indicadores -->
+    <section class="vista vista-ind" data-vista-painel="indicadores" aria-labelledby="ind-titulo" hidden>
+      <div class="adm-resumo">
+        <h1 id="ind-titulo">Indicadores</h1>
+        <p class="adm-resumo-texto" data-ind-periodo aria-live="polite"></p>
+      </div>
+
+      <div class="ind-controles">
+        <div class="filtros" role="group" aria-label="Período" data-ind-atalhos>
+          <button type="button" class="filtro" aria-pressed="false" data-ind-atalho="7">7 dias</button>
+          <button type="button" class="filtro" aria-pressed="true" data-ind-atalho="30">30 dias</button>
+          <button type="button" class="filtro" aria-pressed="false" data-ind-atalho="90">90 dias</button>
+          <button type="button" class="filtro" aria-pressed="false" data-ind-atalho="365">12 meses</button>
+          <button type="button" class="filtro" aria-pressed="false" data-ind-atalho="mes">Este mês</button>
+          <button type="button" class="filtro" aria-pressed="false" data-ind-atalho="mes-passado">Mês passado</button>
+          <button type="button" class="filtro" aria-pressed="false" aria-expanded="false" aria-controls="ind-datas" data-ind-atalho="datas">Escolher datas</button>
+        </div>
+        <form class="ind-datas" id="ind-datas" data-ind-datas novalidate hidden>
+          <div class="field">
+            <label for="ind-de">De</label>
+            <input class="input" id="ind-de" type="date" required data-ind-de>
+          </div>
+          <div class="field">
+            <label for="ind-ate">Até</label>
+            <input class="input" id="ind-ate" type="date" required data-ind-ate>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Ver período</button>
+          <p class="field-hint">Até 2 anos para trás.</p>
+          <p class="field-error" data-ind-erro hidden></p>
+        </form>
+        <div class="ind-opcoes">
+          <div class="filtro-campo" role="group" aria-labelledby="ind-agrupar-rotulo">
+            <span id="ind-agrupar-rotulo">Agrupar por</span>
+            <div class="segmentado" data-ind-agrupar>
+              <button type="button" aria-pressed="false" data-agrupar="dia">Dia</button>
+              <button type="button" aria-pressed="false" data-agrupar="semana">Semana</button>
+              <button type="button" aria-pressed="false" data-agrupar="mes">Mês</button>
+            </div>
+          </div>
+          <label class="ind-comparar"><input type="checkbox" checked data-ind-comparar> Comparar com o período anterior</label>
+          <div class="ind-acoes">
+            <button type="button" class="btn btn-ghost btn-sm" aria-pressed="false" data-ind-tabela>Ver números em tabela</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-ind-csv>Baixar CSV</button>
+            <button type="button" class="btn btn-primary btn-sm" data-ind-exportar>Exportar PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ind-conteudo" data-ind-conteudo>
+        <header class="boletim-topo">
+          <img class="boletim-logo" src="/assets/img/logo-girocred.svg" alt="GiroCred" width="3690" height="778">
+          <div>
+            <p class="boletim-titulo">Boletim de indicadores</p>
+            <p class="boletim-meta" data-boletim-meta></p>
+          </div>
+        </header>
+        <div data-ind-blocos></div>
+        <p class="ind-nota">Visitantes: pessoas diferentes por dia, contadas sem cookie (a mesma pessoa em dois dias conta duas vezes). Aprovadas, negadas, desistências e contratadas contam pela data em que o pedido chegou nessa etapa. Funil, situação, perfil, horários e tempos olham os pedidos que chegaram no período, inclusive os que já tiveram os dados pessoais excluídos (sobram só números). Valor dos contratos: soma do valor pedido por quem contratou (o contrato final pode ter outro valor).</p>
+      </div>
+    </section>
+
+    <!-- Relatórios -->
+    <section class="vista" data-vista-painel="relatorios" aria-labelledby="rel-titulo" hidden>
+      <div class="adm-resumo">
+        <h1 id="rel-titulo">Relatórios</h1>
+        <p class="adm-resumo-texto">Escolha o período e gere o relatório. Ele não traz nome, CPF nem contato.</p>
+      </div>
+      <form class="rel-form" data-rel-form novalidate>
+        <div class="field">
+          <label for="rel-de">De</label>
+          <input class="input" id="rel-de" type="date" required aria-describedby="rel-dica" data-rel-de>
+        </div>
+        <div class="field">
+          <label for="rel-ate">Até</label>
+          <input class="input" id="rel-ate" type="date" required data-rel-ate>
+        </div>
+        <div class="rel-atalhos" role="group" aria-label="Atalhos de período">
+          <button type="button" class="filtro" data-rel-atalho="7">Últimos 7 dias</button>
+          <button type="button" class="filtro" data-rel-atalho="30">Últimos 30 dias</button>
+          <button type="button" class="filtro" data-rel-atalho="mes">Este mês</button>
+          <button type="button" class="filtro" data-rel-atalho="mes-passado">Mês passado</button>
+          <button type="button" class="filtro" data-rel-atalho="365">Últimos 12 meses</button>
+        </div>
+        <button type="submit" class="btn btn-primary" data-rel-gerar>Gerar relatório</button>
+        <p class="field-hint rel-dica" id="rel-dica">Qualquer período dentro dos últimos 2 anos.</p>
+        <p class="field-error" data-rel-erro hidden></p>
+      </form>
+      <article class="relatorio" data-relatorio hidden aria-labelledby="rel-doc-titulo"></article>
+    </section>
+
+    <!-- Titulares -->
+    <section class="vista" data-vista-painel="titulares" aria-labelledby="tit-titulo" hidden>
+      <div class="adm-resumo">
+        <h1 id="tit-titulo">Pedidos dos titulares</h1>
+        <p class="adm-resumo-texto" data-tit-resumo aria-live="polite"></p>
+      </div>
+      <p class="cont-dica">Cópias e pedidos para parar ofertas são atendidos sozinhos pela página <a href="/meus-dados.html" target="_blank" rel="noopener">Seus dados</a> do site. Aqui ficam os pedidos que precisam de alguém da equipe. Prazo: 15 dias (LGPD, art. 19). Responda sempre para o e-mail que já consta no pedido do cliente.</p>
+      <div class="barra-filtros">
+        <div class="filtro-datas" data-filtro-datas="titulares"></div>
+      </div>
+      <div class="lista-wrap tit-wrap" role="region" aria-label="Lista de pedidos dos titulares" tabindex="0">
+        <ol class="tit-lista" data-tit-lista></ol>
+      </div>
+    </section>
+
+    <!-- Parceiros (só administradores) -->
+    <section class="vista" data-vista-painel="parceiros" aria-labelledby="par-titulo" hidden>
+      <div class="adm-resumo">
+        <h1 id="par-titulo">Parceiros</h1>
+        <p class="adm-resumo-texto" data-par-resumo aria-live="polite"></p>
+        <button type="button" class="btn btn-primary btn-sm adm-resumo-acao" data-par-novo>Novo parceiro</button>
+      </div>
+      <p class="cont-dica">Cada parceiro recebe um link próprio para pôr num botão do site dele. Quem clica cai direto no formulário de cotação, e o pedido chega marcado como indicação daquele parceiro. O link não é senha: pode ficar à mostra no site do parceiro. Por isso, pague comissão por contrato fechado, nunca por clique.</p>
+      <div class="barra-filtros">
+        <div class="filtro-datas" data-filtro-datas="parceiros"></div>
+      </div>
+      <section class="tabela-wrap lista-wrap" aria-label="Parceiros e números do período" tabindex="0">
+        <table class="tabela">
+          <thead><tr><th scope="col">Parceiro</th><th scope="col">Situação</th><th scope="col" class="num">Pessoas que clicaram</th><th scope="col" class="num">Pedidos</th><th scope="col" class="num">Aprovados</th><th scope="col" class="num">Contratados</th><th scope="col"><span class="visually-hidden">Ações</span></th></tr></thead>
+          <tbody data-par-linhas></tbody>
+        </table>
+      </section>
+    </section>
+
+    <!-- Equipe (só administradores) -->
+    <section class="vista" data-vista-painel="equipe" aria-labelledby="eq-titulo" hidden>
+      <div class="adm-resumo">
+        <h1 id="eq-titulo">Equipe</h1>
+        <p class="adm-resumo-texto" data-eq-email></p>
+        <button type="button" class="btn btn-primary btn-sm adm-resumo-acao" data-convidar>Convidar pessoa</button>
+      </div>
+      <h2 class="adm-sub">Pessoas</h2>
+      <section class="tabela-wrap lista-wrap lista-wrap-curta" aria-label="Pessoas da equipe" tabindex="0">
+        <table class="tabela">
+          <thead><tr><th scope="col">Usuário</th><th scope="col">Papel</th><th scope="col">Situação</th><th scope="col">Último acesso</th><th scope="col"><span class="visually-hidden">Ações</span></th></tr></thead>
+          <tbody data-eq-pessoas></tbody>
+        </table>
+      </section>
+      <h2 class="adm-sub">Convites dos últimos 30 dias</h2>
+      <section class="tabela-wrap lista-wrap lista-wrap-curta" aria-label="Convites" tabindex="0">
+        <table class="tabela">
+          <thead><tr><th scope="col">Usuário</th><th scope="col">Tipo</th><th scope="col">Situação</th><th scope="col">Criado por</th><th scope="col"><span class="visually-hidden">Ações</span></th></tr></thead>
+          <tbody data-eq-convites></tbody>
+        </table>
+      </section>
+    </section>
+
+    <!-- Auditoria (só administradores) -->
+    <section class="vista" data-vista-painel="auditoria" aria-labelledby="aud-titulo" hidden>
+      <div class="adm-resumo">
+        <h1 id="aud-titulo">Trilha de auditoria</h1>
+        <p class="adm-resumo-texto" data-aud-status aria-live="polite"></p>
+      </div>
+      <div class="barra-filtros">
+        <div class="filtro-datas" data-filtro-datas="auditoria"></div>
+      </div>
+      <section class="tabela-wrap lista-wrap" aria-label="Registros da auditoria" tabindex="0">
+        <table class="aud-tabela">
+          <thead>
+            <tr><th scope="col">Quando</th><th scope="col">Quem</th><th scope="col">Ação</th><th scope="col">Pedido</th><th scope="col">Detalhe</th></tr>
+          </thead>
+          <tbody data-aud-linhas></tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+
+  <!-- Ficha do pedido -->
+  <dialog class="ficha" aria-labelledby="ficha-nome" data-ficha>
+    <div class="ficha-inner">
+      <div class="ficha-topo">
+        <div>
+          <p class="ficha-protocolo" data-f="protocolo"></p>
+          <h2 id="ficha-nome" data-f="nome">Ficha do pedido</h2>
+          <p class="status-pill" data-f="status"></p>
+        </div>
+        <button type="button" class="ficha-fechar" data-fechar aria-label="Fechar ficha">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="aviso-idoso" data-aviso-idoso hidden>
+        <p>Cliente aposentado, pensionista ou com 60 anos ou mais. Vários estados proíbem oferecer ou fechar empréstimo por telefone com esse público, e alguns exigem assinatura física do idoso no contrato. Prefira contato por escrito e registre tudo. A idade nunca pode ser motivo de negativa (Estatuto da Pessoa Idosa, art. 96).</p>
+        <div class="aviso-uf" data-regras-uf hidden>
+          <p data-regras-uf-titulo></p>
+          <ul data-regras-uf-lista></ul>
+        </div>
+      </div>
+
+      <div class="ficha-acoes">
+        <p class="ficha-rotulo" id="mover-rotulo">Mover para</p>
+        <div class="ficha-mover" role="group" aria-labelledby="mover-rotulo" data-mover></div>
+      </div>
+
+      <section class="ficha-secao" aria-labelledby="sec-pedido">
+        <h3 id="sec-pedido">Pedido</h3>
+        <dl class="ficha-dados">
+          <div><dt>Valor</dt><dd data-f="valor"></dd></div>
+          <div><dt>Parcelas</dt><dd data-f="parcelas"></dd></div>
+          <div><dt>Renda mensal</dt><dd data-f="faixa_renda"></dd></div>
+          <div><dt>Ocupação</dt><dd data-f="ocupacao"></dd></div>
+          <div><dt>Recebido em</dt><dd data-f="criado_em"></dd></div>
+          <div data-par-ficha hidden><dt>Indicado por</dt><dd data-f="parceiro"></dd></div>
+          <div><dt>Dados guardados até</dt><dd data-f="retencao_ate"></dd></div>
+        </dl>
+      </section>
+
+      <section class="ficha-secao" aria-labelledby="sec-cliente">
+        <h3 id="sec-cliente">Cliente</h3>
+        <dl class="ficha-dados">
+          <div><dt>CPF</dt><dd><span data-f="cpf"></span> <button type="button" class="btn-link" data-revelar>Mostrar CPF</button></dd></div>
+          <div><dt>Nascimento</dt><dd data-f="nascimento"></dd></div>
+          <div><dt>Celular</dt><dd data-f="celular"></dd></div>
+          <div><dt>E-mail</dt><dd data-f="email"></dd></div>
+        </dl>
+        <p class="ficha-acao-extra"><button type="button" class="btn-link" data-corrigir>Corrigir nome, celular ou e-mail a pedido do cliente</button></p>
+      </section>
+
+      <section class="ficha-secao" aria-labelledby="sec-aut">
+        <h3 id="sec-aut">Autorizações</h3>
+        <dl class="ficha-dados">
+          <div><dt>Consulta ao SCR</dt><dd data-f="autorizacao_scr_em"></dd></div>
+          <div><dt>SCR consultado</dt><dd><span data-f="scr_consultado_em"></span> <button type="button" class="btn-link" data-scr>Registrar consulta agora</button></dd></div>
+          <div><dt>Declaração do titular</dt><dd data-f="declaracao_titular_em"></dd></div>
+          <div><dt>Receber ofertas</dt><dd data-f="marketing_optin"></dd></div>
+          <div><dt>Versão dos textos</dt><dd data-f="versao_textos"></dd></div>
+        </dl>
+      </section>
+
+      <section class="ficha-secao" aria-labelledby="sec-hist">
+        <h3 id="sec-hist">Histórico</h3>
+        <ol class="historico" data-historico></ol>
+      </section>
+
+      <section class="ficha-secao" aria-labelledby="sec-notas">
+        <h3 id="sec-notas">Notas internas</h3>
+        <p class="ficha-dica">Registre só o necessário para a análise. Notas são cifradas e apagadas junto com o pedido.</p>
+        <ul class="notas" data-notas></ul>
+        <form class="nota-form" data-nota-form novalidate>
+          <label class="visually-hidden" for="nota-texto">Nova nota</label>
+          <textarea class="input" id="nota-texto" rows="3" maxlength="1000" placeholder="Escreva uma nota" data-nota-texto></textarea>
+          <button type="submit" class="btn btn-ghost btn-sm">Salvar nota</button>
+        </form>
+      </section>
+
+      <section class="ficha-secao ficha-perigo" aria-labelledby="sec-excluir" data-so-admin hidden>
+        <h3 id="sec-excluir">Pedido do titular</h3>
+        <p class="ficha-dica">Use quando o cliente pedir a exclusão dos dados (LGPD, art. 18). Os dados pessoais são apagados; a prova da autorização do SCR fica guardada se ele foi consultado.</p>
+        <button type="button" class="btn btn-ghost btn-sm" data-excluir>Excluir dados pessoais</button>
+      </section>
+    </div>
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+  </dialog>
+
+  <!-- Motivo do encerramento (negativa ou desistência) -->
+  <dialog class="modal" aria-labelledby="enc-titulo" data-encerrar>
+    <form class="modal-inner" data-encerrar-form novalidate>
+      <h2 id="enc-titulo" data-enc-titulo>Negar pedido</h2>
+      <p class="modal-texto" data-enc-texto></p>
+      <div class="field">
+        <label for="enc-motivo">Motivo</label>
+        <select class="select" id="enc-motivo" required data-enc-motivo></select>
+      </div>
+      <div class="field">
+        <label for="enc-obs">Observação <span class="opcional">(obrigatória em "Outro motivo")</span></label>
+        <textarea class="input" id="enc-obs" rows="3" maxlength="1000" data-enc-obs></textarea>
+      </div>
+      <p class="field-error" data-enc-erro hidden></p>
+      <div class="modal-acoes">
+        <button type="button" class="btn btn-ghost" data-enc-cancelar>Cancelar</button>
+        <button type="submit" class="btn btn-primary" data-enc-confirmar>Confirmar negativa</button>
+      </div>
+    </form>
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+  </dialog>
+
+  <!-- Contato cadastrado à mão (aba Contatos) -->
+  <dialog class="modal modal-largo" aria-labelledby="nc-titulo" data-nc-modal>
+    <form class="modal-inner" data-nc-form novalidate>
+      <h2 id="nc-titulo">Cadastrar contato</h2>
+      <p class="modal-texto">Para quem ligou, mandou mensagem ou foi atendido pessoalmente e ainda não fez o pedido pelo site. O contato entra na lista para a equipe dar retorno. Quando a pessoa mandar o formulário com o mesmo CPF, o cadastro vira o pedido.</p>
+      <div class="nc-grade">
+        <div class="field nc-largo">
+          <label for="nc-nome">Nome completo</label>
+          <input class="input" id="nc-nome" type="text" autocomplete="off" spellcheck="false" maxlength="120" required aria-describedby="nc-nome-erro" data-nc-campo="nome">
+          <p class="field-error" id="nc-nome-erro" hidden></p>
+        </div>
+        <div class="field">
+          <label for="nc-cpf">CPF</label>
+          <input class="input" id="nc-cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="18" placeholder="000.000.000-00" required aria-describedby="nc-cpf-erro" data-nc-campo="cpf">
+          <p class="field-error" id="nc-cpf-erro" hidden></p>
+          <button type="button" class="btn btn-ghost btn-sm nc-acao-cpf" data-nc-acao-cpf hidden>Abrir o pedido</button>
+        </div>
+        <div class="field">
+          <label for="nc-celular">Celular com DDD</label>
+          <input class="input" id="nc-celular" type="tel" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="(11) 91234-5678" required aria-describedby="nc-celular-erro" data-nc-campo="celular">
+          <p class="field-error" id="nc-celular-erro" hidden></p>
+        </div>
+        <div class="field nc-largo">
+          <label for="nc-email">E-mail</label>
+          <input class="input" id="nc-email" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="160" required aria-describedby="nc-email-erro" data-nc-campo="email">
+          <p class="field-error" id="nc-email-erro" hidden></p>
+        </div>
+        <div class="field nc-largo">
+          <label for="nc-origem">Como o contato chegou <span class="opcional">(opcional)</span></label>
+          <select class="select" id="nc-origem" data-nc-origem>
+            <option value="nao_informado">Não informado</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <div class="check" data-nc-check>
+          <input id="nc-aceite" type="checkbox" required aria-describedby="nc-aceite-dica nc-aceite-erro" data-nc-campo="pediu_contato">
+          <label for="nc-aceite">A pessoa pediu ou aceitou receber o contato da GiroCred.</label>
+        </div>
+        <p class="field-hint" id="nc-aceite-dica">Só cadastre quem pediu ou aceitou: contato que a pessoa não pediu vira reclamação. Os dados ficam guardados pelo mesmo prazo de uma cotação não contratada e depois são apagados sozinhos.</p>
+        <p class="field-error" id="nc-aceite-erro" hidden></p>
+      </div>
+      <div class="modal-acoes">
+        <button type="button" class="btn btn-ghost" data-nc-cancelar>Cancelar</button>
+        <button type="submit" class="btn btn-primary" data-nc-salvar>Cadastrar contato</button>
+      </div>
+    </form>
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+  </dialog>
+
+  <!-- Correção de dados (CDC, art. 43, § 3º; LGPD, art. 18, III) -->
+  <dialog class="modal" aria-labelledby="cor-titulo" data-corrigir-modal>
+    <form class="modal-inner" data-corrigir-form novalidate>
+      <h2 id="cor-titulo">Corrigir dado do cliente</h2>
+      <p class="modal-texto">Use quando o próprio cliente pedir. A lei dá 5 dias úteis para corrigir e avisar quem recebeu o dado errado (CDC, art. 43, § 3º).</p>
+      <div class="field">
+        <label for="cor-campo">Dado</label>
+        <select class="select" id="cor-campo" data-cor-campo>
+          <option value="nome">Nome completo</option>
+          <option value="celular">Celular com DDD</option>
+          <option value="email">E-mail</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cor-valor">Valor correto</label>
+        <input class="input" id="cor-valor" type="text" autocomplete="off" spellcheck="false" maxlength="160" data-cor-valor>
+      </div>
+      <p class="field-error" data-cor-erro hidden></p>
+      <div class="modal-acoes">
+        <button type="button" class="btn btn-ghost" data-cor-cancelar>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar correção</button>
+      </div>
+    </form>
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+  </dialog>
+
+  <!-- Confirmação de exclusão -->
+  <dialog class="modal" aria-labelledby="exc-titulo" data-excluir-modal>
+    <form class="modal-inner" data-excluir-form novalidate>
+      <h2 id="exc-titulo">Excluir dados pessoais</h2>
+      <p class="modal-texto">Esta ação não pode ser desfeita. Digite o protocolo do pedido para confirmar.</p>
+      <div class="field">
+        <label for="exc-protocolo">Protocolo</label>
+        <input class="input" id="exc-protocolo" type="text" autocomplete="off" spellcheck="false" data-exc-protocolo>
+      </div>
+      <p class="field-error" data-exc-erro hidden></p>
+      <div class="modal-acoes">
+        <button type="button" class="btn btn-ghost" data-exc-cancelar>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Excluir dados</button>
+      </div>
+    </form>
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+  </dialog>
+
+  <!-- Convite / redefinição de acesso -->
+  <dialog class="modal modal-largo" aria-labelledby="conv-titulo" data-convite-modal>
+    <form class="modal-inner" data-convite-form novalidate>
+      <h2 id="conv-titulo" data-conv-titulo>Convidar pessoa</h2>
+      <p class="modal-texto" data-conv-texto>A pessoa recebe um link para criar a própria senha e ativar o código de 2 fatores. O link vale uma vez e expira no prazo que você escolher.</p>
+      <div class="field" data-conv-so-novo>
+        <label for="conv-usuario">Nome de usuário</label>
+        <input class="input" id="conv-usuario" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" aria-describedby="conv-usuario-dica" data-conv-usuario>
+        <p class="field-hint" id="conv-usuario-dica">É com ele que a pessoa vai entrar. Ex.: ana.souza (letras minúsculas, números, ponto ou hífen).</p>
+      </div>
+      <fieldset class="field conv-papeis" data-conv-so-novo>
+        <legend>Papel</legend>
+        <label class="conv-papel"><input type="radio" name="conv-papel" value="analista" checked> <span><strong>Analista</strong> vê, move e anota pedidos.</span></label>
+        <label class="conv-papel"><input type="radio" name="conv-papel" value="admin"> <span><strong>Administrador</strong> também exclui dados a pedido do cliente, vê a auditoria e cuida da equipe.</span></label>
+      </fieldset>
+      <div class="field">
+        <label for="conv-validade">O link vale por</label>
+        <select class="select" id="conv-validade" data-conv-validade>
+          <option value="24">24 horas</option>
+          <option value="48" selected>48 horas</option>
+          <option value="72">3 dias</option>
+          <option value="168">7 dias</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="conv-email">E-mail da pessoa <span class="opcional">(opcional)</span></label>
+        <input class="input" id="conv-email" type="email" autocomplete="off" spellcheck="false" maxlength="160" aria-describedby="conv-email-dica" data-conv-email>
+        <p class="field-hint" id="conv-email-dica" data-conv-email-dica>Se preencher, o link também vai por e-mail.</p>
+      </div>
+      <p class="field-error" data-conv-erro hidden></p>
+      <div class="modal-acoes">
+        <button type="button" class="btn btn-ghost" data-conv-cancelar>Cancelar</button>
+        <button type="submit" class="btn btn-primary" data-conv-criar>Criar convite</button>
+      </div>
+    </form>
+
+    <div class="modal-inner" data-convite-pronto hidden>
+      <h2 data-pronto-titulo tabindex="-1">Convite criado</h2>
+      <p class="modal-texto" data-pronto-texto></p>
+      <div class="field">
+        <label for="conv-link">Link do convite</label>
+        <input class="input conv-link" id="conv-link" type="text" readonly data-pronto-link>
+      </div>
+      <div class="conv-envio">
+        <button type="button" class="btn btn-primary" data-copiar-link>Copiar link</button>
+        <a class="btn btn-ghost" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener noreferrer">Mandar pelo WhatsApp</a>
+      </div>
+      <p class="modal-texto" data-pronto-email></p>
+      <p class="conv-aviso">Este link aparece só agora. Se perder, cancele o convite na lista e crie outro.</p>
+      <div class="modal-acoes">
+        <button type="button" class="btn btn-ghost" data-pronto-fechar>Concluir</button>
+      </div>
+    </div>
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+  </dialog>
+
+  <!-- Parceiro: cadastro, link e botão pronto -->
+  <dialog class="modal modal-largo" aria-labelledby="par-modal-titulo" data-parceiro-modal>
+    <form class="modal-inner" data-parceiro-form novalidate>
+      <h2 id="par-modal-titulo">Novo parceiro</h2>
+      <p class="modal-texto">Você recebe na hora o link e o botão pronto para mandar ao parceiro.</p>
+      <div class="field">
+        <label for="par-nome">Nome do parceiro</label>
+        <input class="input" id="par-nome" type="text" autocomplete="off" maxlength="80" aria-describedby="par-nome-dica" data-par-nome>
+        <p class="field-hint" id="par-nome-dica">Como a equipe vai reconhecer o parceiro nos pedidos. Ex.: Contabilidade Silva.</p>
+      </div>
+      <p class="field-error" data-par-erro hidden></p>
+      <div class="modal-acoes">
+        <button type="button" class="btn btn-ghost" data-par-cancelar>Cancelar</button>
+        <button type="submit" class="btn btn-primary" data-par-criar>Criar parceiro</button>
+      </div>
+    </form>
+
+    <div class="modal-inner" data-parceiro-pronto hidden>
+      <h2 data-par-pronto-titulo tabindex="-1">Link do parceiro</h2>
+      <p class="modal-texto" data-par-pronto-texto>Mande o link ou o botão pronto para quem cuida do site do parceiro.</p>
+      <div class="field">
+        <label for="par-link">Link</label>
+        <input class="input conv-link" id="par-link" type="text" readonly data-par-link>
+      </div>
+      <div class="field">
+        <label for="par-botao">Botão pronto (código para colar no site do parceiro)</label>
+        <textarea class="input par-codigo" id="par-botao" rows="4" readonly spellcheck="false" data-par-botao></textarea>
+      </div>
+      <div class="par-previa">
+        <p class="par-previa-rotulo">No site do parceiro, o botão aparece assim:</p>
+        <span class="par-previa-botao" data-par-previa>Fazer cotação na GiroCred</span>
+      </div>
+      <div class="conv-envio">
+        <button type="button" class="btn btn-primary" data-par-copiar-link>Copiar link</button>
+        <button type="button" class="btn btn-ghost" data-par-copiar-botao>Copiar botão</button>
+        <a class="btn btn-ghost" data-par-whatsapp href="https://wa.me/" target="_blank" rel="noopener noreferrer">Mandar pelo WhatsApp</a>
+      </div>
+      <p class="conv-aviso">Combine com o parceiro: o botão e os anúncios dele não podem prometer aprovação nem dizer que o crédito sai sem consulta ao SPC ou à Serasa (Código de Defesa do Consumidor, art. 54-C). O que ele anunciar em nome da GiroCred pode virar responsabilidade da GiroCred.</p>
+      <div class="modal-acoes">
+        <button type="button" class="btn btn-ghost" data-par-fechar>Concluir</button>
+      </div>
+    </div>
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+  </dialog>
+
+  <!-- Resposta a pedido de titular -->
+  <dialog class="modal" aria-labelledby="resp-titulo" data-resposta-modal>
+    <form class="modal-inner" data-resposta-form novalidate>
+      <h2 id="resp-titulo">Registrar resposta</h2>
+      <p class="modal-texto" data-resp-texto></p>
+      <div class="field">
+        <label for="resp-texto">O que foi feito e respondido</label>
+        <textarea class="input" id="resp-texto" rows="4" maxlength="1000" data-resp-campo></textarea>
+      </div>
+      <p class="field-error" data-resp-erro hidden></p>
+      <div class="modal-acoes">
+        <button type="button" class="btn btn-ghost" data-resp-cancelar>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Concluir pedido</button>
+      </div>
+    </form>
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+  </dialog>
+
+  <!-- Confirmação genérica -->
+  <dialog class="modal modal-largo" aria-labelledby="exp-titulo" data-exportar-modal>
+    <form class="modal-inner" data-exportar-form novalidate>
+      <h2 id="exp-titulo">Exportar indicadores em PDF</h2>
+      <p class="modal-texto">Escolha os gráficos. Na janela de impressão que vai abrir, em "Destino", escolha <strong>Salvar como PDF</strong>. O PDF sai com o período, a comparação e quem gerou, sem nenhum dado pessoal.</p>
+      <fieldset class="exp-grupo">
+        <legend>Gráficos</legend>
+        <div class="exp-atalhos">
+          <button type="button" class="btn-link" data-exp-todos>Marcar todos</button>
+          <button type="button" class="btn-link" data-exp-nenhum>Desmarcar todos</button>
+        </div>
+        <ul class="exp-lista" data-exp-lista></ul>
+      </fieldset>
+      <label class="exp-opcao"><input type="checkbox" data-exp-tabelas> Incluir os números em tabela embaixo de cada gráfico</label>
+      <p class="field-error" data-exp-erro hidden></p>
+      <div class="modal-acoes">
+        <button type="button" class="btn btn-ghost" data-exp-cancelar>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Gerar PDF</button>
+      </div>
+    </form>
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+  </dialog>
+
+  <dialog class="modal" aria-labelledby="conf-titulo" data-confirmar-modal>
+    <form class="modal-inner" method="dialog" data-confirmar-form>
+      <h2 id="conf-titulo" data-conf-titulo>Confirmar</h2>
+      <p class="modal-texto" data-conf-texto></p>
+      <div class="modal-acoes">
+        <button type="button" class="btn btn-ghost" data-conf-cancelar>Cancelar</button>
+        <button type="submit" class="btn btn-primary" data-conf-ok>Confirmar</button>
+      </div>
+    </form>
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

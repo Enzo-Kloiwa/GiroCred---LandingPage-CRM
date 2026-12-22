@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="base-path" content="{{BASE}}">
+  <title>Convite | GiroCred</title>
+  <link rel="icon" type="image/png" href="{{BASE}}/static/icone-192.png">
+  <meta name="theme-color" content="#E0E1E2">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="{{BASE}}/static/admin.css">
+  <script src="{{BASE}}/static/convite.js" defer></script>
+</head>
+<body class="adm-login">
+  <div class="circulos" aria-hidden="true"></div>
+  <main class="login-card convite-card" aria-labelledby="convite-titulo">
+    <div class="brand">
+      <img class="brand-logo" src="/assets/img/logo-girocred.svg" alt="GiroCred" width="3690" height="778">
+    </div>
+
+    <!-- Abrindo -->
+    <div data-tela="abrindo">
+      <h1 id="convite-titulo">Abrindo seu convite…</h1>
+    </div>
+
+    <!-- Link sem validade -->
+    <div data-tela="invalido" hidden>
+      <h1 data-invalido-titulo>Este convite não vale mais</h1>
+      <p class="login-sub" data-invalido-texto>Ele já foi usado, foi cancelado ou passou do prazo. Peça um novo a quem convidou você.</p>
+    </div>
+
+    <!-- Formulário -->
+    <div data-tela="formulario" hidden>
+      <h1 data-form-titulo>Crie seu acesso ao CRM</h1>
+      <dl class="convite-resumo">
+        <div><dt>Seu usuário</dt><dd data-c="usuario"></dd></div>
+        <div><dt>Papel</dt><dd data-c="papel"></dd></div>
+        <div data-c-linha="convidado_por"><dt>Convite de</dt><dd data-c="convidado_por"></dd></div>
+        <div><dt>Vale até</dt><dd data-c="expira_em"></dd></div>
+      </dl>
+
+      <form class="login-form convite-form" data-convite-form novalidate>
+        <div class="form-errors" role="alert" tabindex="-1" data-erro hidden></div>
+
+        <ol class="convite-passos">
+          <li>
+            <h2>Crie sua senha</h2>
+            <div class="field">
+              <label for="senha">Senha</label>
+              <input class="input" id="senha" type="password" autocomplete="new-password" required minlength="12" maxlength="128" aria-describedby="senha-dica">
+              <p class="field-hint" id="senha-dica">Pelo menos 12 caracteres, sem o nome de usuário. Uma frase curta funciona bem.</p>
+            </div>
+            <div class="field">
+              <label for="senha2">Repita a senha</label>
+              <input class="input" id="senha2" type="password" autocomplete="new-password" required maxlength="128">
+            </div>
+          </li>
+          <li>
+            <h2>Ative o código de 2 fatores</h2>
+            <p class="convite-texto">No celular, abra o Google Authenticator, o Microsoft Authenticator ou outro app autenticador, toque em adicionar e leia o QR code.</p>
+            <div class="qr-box">
+              <img data-qr src="data:," alt="QR code para cadastrar o GiroCred no app autenticador" width="200" height="200" hidden>
+              <p class="convite-chave">Sem câmera? Escolha "inserir chave" no app e digite: <strong data-c="chave"></strong></p>
+            </div>
+          </li>
+          <li>
+            <h2>Confirme com o código</h2>
+            <div class="field">
+              <label for="codigo">Código de 6 números do app</label>
+              <input class="input" id="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" required maxlength="6" pattern="[0-9]{6}">
+            </div>
+          </li>
+        </ol>
+        <button class="btn btn-primary login-btn" type="submit" data-enviar>Criar meu acesso</button>
+      </form>
+    </div>
+
+    <!-- Pronto -->
+    <div data-tela="pronto" hidden>
+      <h1 data-pronto-titulo>Pronto, seu acesso está ativo</h1>
+      <p class="login-sub">Para entrar, use seu usuário <strong data-c="usuario-final"></strong>, a senha que você criou e o código do app. Espere o código mudar antes de entrar: o que você acabou de usar não vale de novo.</p>
+      <p class="login-sub">Dica: depois de entrar, instale o CRM como aplicativo pelo ícone na barra de endereço do Edge ou do Chrome.</p>
+      <a class="btn btn-primary login-btn" data-ir-entrar href="./">Ir para a tela de entrada</a>
+    </div>
+
+    <p class="login-aviso">Acesso monitorado. Cada entrada e cada consulta ficam registradas.</p>
+  </main>
+</body>
+</html>
