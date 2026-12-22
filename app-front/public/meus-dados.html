@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Seus dados | GiroCred</title>
+  <meta name="description" content="Peça uma cópia dos seus dados, pare de receber ofertas ou faça outro pedido sobre seus dados pessoais na GiroCred.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/meus-dados.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="doc-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/img/logo-girocred.svg" alt="GiroCred – página inicial" width="3690" height="778">
+      </a>
+      <a href="index.html">Voltar para o site</a>
+    </div>
+  </header>
+
+  <main id="conteudo" class="doc-main">
+    <div class="circulos" aria-hidden="true"></div>
+    <article class="container doc titular">
+      <!-- Pedido -->
+      <section data-parte="pedido" aria-labelledby="titular-titulo">
+        <h1 id="titular-titulo" tabindex="-1">Seus dados</h1>
+        <p>Aqui você pede uma cópia dos dados que a GiroCred tem sobre você, deixa de receber ofertas ou faz outro pedido sobre seus dados pessoais. É grátis (LGPD, art. 18).</p>
+        <p>Para proteger você, o link para ver os dados ou cancelar as ofertas vai só para o e-mail que você usou no pedido de cotação. Se o CPF e o e-mail não baterem, nada é enviado e a nossa equipe analisa o pedido e responde em até 15 dias.</p>
+
+        <form class="titular-form" data-titular-form novalidate>
+          <div class="form-errors" role="alert" tabindex="-1" data-erros hidden></div>
+          <div class="field">
+            <label for="t-cpf">CPF</label>
+            <input class="input" id="t-cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14" aria-describedby="t-cpf-dica" required>
+            <p class="field-hint" id="t-cpf-dica">Só os números ou com pontos e traço.</p>
+          </div>
+          <div class="field">
+            <label for="t-email">E-mail usado no pedido de cotação</label>
+            <input class="input" id="t-email" name="email" type="email" autocomplete="email" spellcheck="false" maxlength="160" required>
+          </div>
+          <fieldset class="titular-opcoes">
+            <legend>O que você quer?</legend>
+            <div class="check">
+              <input type="radio" id="t-copia" name="tipo" value="copia" checked>
+              <label for="t-copia"><strong>Ver e baixar uma cópia dos meus dados</strong><br>Você recebe um link que vale por 48 horas.</label>
+            </div>
+            <div class="check">
+              <input type="radio" id="t-ofertas" name="tipo" value="parar_ofertas">
+              <label for="t-ofertas"><strong>Parar de receber ofertas</strong><br>Você confirma pelo link e deixamos de oferecer produtos. Contatos sobre um pedido em andamento continuam.</label>
+            </div>
+            <div class="check">
+              <input type="radio" id="t-outro" name="tipo" value="outro">
+              <label for="t-outro"><strong>Outro pedido</strong><br>Corrigir ou excluir dados, saber com quem compartilhamos, revisar uma decisão ou tirar uma dúvida.</label>
+            </div>
+          </fieldset>
+          <div class="field" data-detalhe hidden>
+            <label for="t-detalhe">Conte o que você precisa</label>
+            <textarea class="input" id="t-detalhe" name="detalhe" rows="4" maxlength="1000"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" data-enviar>Enviar pedido</button>
+        </form>
+        <p class="titular-rodape">Prefere falar com uma pessoa? Escreva para o encarregado de dados: <span class="ph">[e-mail do encarregado]</span>. Também é possível reclamar à ANPD e aos órgãos de defesa do consumidor.</p>
+      </section>
+
+      <!-- Pedido recebido -->
+      <section data-parte="recebido" aria-labelledby="recebido-titulo" hidden>
+        <h1 id="recebido-titulo" tabindex="-1">Pedido recebido</h1>
+        <p>Se o CPF e o e-mail baterem com um pedido de cotação, você vai receber um e-mail em alguns minutos com o próximo passo. O link vale por 48 horas.</p>
+        <p>Não chegou? Confira a caixa de spam. Se mesmo assim não receber, nossa equipe analisa o pedido e responde em até 15 dias, ou escreva para <span class="ph">[e-mail do encarregado]</span>.</p>
+        <p><a href="index.html">Voltar para o site</a></p>
+      </section>
+
+      <!-- Link aberto: cópia -->
+      <section data-parte="copia" aria-labelledby="copia-titulo" hidden>
+        <h1 id="copia-titulo" tabindex="-1">Seus dados na GiroCred</h1>
+        <p data-copia-meta></p>
+        <dl class="copia-dados copia-sobre">
+          <div><dt>De onde vieram</dt><dd data-copia-origem></dd></div>
+          <div><dt>Para que usamos</dt><dd data-copia-finalidade></dd></div>
+        </dl>
+        <div class="titular-acoes">
+          <button class="btn btn-primary" type="button" data-baixar>Baixar cópia (arquivo JSON)</button>
+          <button class="btn btn-ghost" type="button" data-imprimir>Imprimir ou salvar em PDF</button>
+        </div>
+        <div data-copia-conteudo></div>
+      </section>
+
+      <!-- Link aberto: parar ofertas -->
+      <section data-parte="ofertas" aria-labelledby="ofertas-titulo" hidden>
+        <h1 id="ofertas-titulo" tabindex="-1">Parar de receber ofertas</h1>
+        <p data-ofertas-texto></p>
+        <button class="btn btn-primary" type="button" data-confirmar>Confirmar: não quero mais ofertas</button>
+      </section>
+
+      <!-- Feito -->
+      <section data-parte="feito" aria-labelledby="feito-titulo" hidden>
+        <h1 id="feito-titulo" tabindex="-1">Pronto</h1>
+        <p data-feito-texto></p>
+        <p><a href="index.html">Voltar para o site</a></p>
+      </section>
+
+      <!-- Link inválido -->
+      <section data-parte="invalido" aria-labelledby="invalido-titulo" hidden>
+        <h1 id="invalido-titulo" tabindex="-1">Este link não vale mais</h1>
+        <p>Ele passou de 48 horas, já foi usado ou foi aberto vezes demais. Faça um novo pedido: leva um minuto.</p>
+        <p><a href="meus-dados.html" data-novo-pedido>Fazer um novo pedido</a></p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-legal">
+      <p><span class="ph">[Razão social]</span>, CNPJ <span class="ph">[00.000.000/0000-00]</span>.</p>
+      <ul class="doc-links">
+        <li><a href="index.html">Voltar para o site</a></li>
+        <li><a href="privacidade.html">Aviso de Privacidade</a></li>
+        <li><a href="termos.html">Termos de Uso</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

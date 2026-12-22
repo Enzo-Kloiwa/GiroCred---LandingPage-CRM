@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Política de segurança básica. No servidor, use os cabeçalhos de _headers / vercel.json (mais completos). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>GiroCred | Empréstimo pessoal com análise responsável</title>
+  <meta name="description" content="Teve crédito negado? A GiroCred faz uma análise de crédito que considera sua renda, não só o score. Cotação online, sem custo, com CET informado antes de contratar.">
+  <meta name="theme-color" content="#E0E1E2">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="GiroCred | Empréstimo pessoal com análise responsável">
+  <meta property="og:description" content="Análise de crédito que considera sua renda, não só o score. Cotação online e sem custo.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <noscript><link rel="stylesheet" href="assets/css/noscript.css"></noscript>
+  <script src="assets/js/boot.js"></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="#topo">
+        <img class="brand-logo" src="assets/img/logo-girocred.svg" alt="GiroCred – início da página" width="3690" height="778">
+      </a>
+      <nav class="nav-principal" aria-label="Principal">
+        <a class="acess-link" href="acessibilidade.html" title="Acessibilidade"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="6.6" r="1.6" fill="currentColor"/><path d="M6.6 9.4c1.9.5 3.6.8 5.4.8s3.5-.3 5.4-.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 10.4V14m0 0l-2.4 4.4M12 14l2.4 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden">Acessibilidade</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-nav-toggle>
+          <span class="visually-hidden">Abrir menu</span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+        <ul class="nav-list" id="menu" data-nav-list>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#analise">Crédito negado</a></li>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+          <li><a class="btn btn-primary btn-sm" href="#cotacao">Fazer cotação</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="topo" aria-labelledby="hero-titulo">
+      <div class="hero-arte" aria-hidden="true">
+        <svg class="giro" viewBox="0 0 640 640" focusable="false">
+          <defs>
+            <linearGradient id="giro-degrade" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8FE3BD"/>
+              <stop offset="1" stop-color="#82C0E4"/>
+            </linearGradient>
+          </defs>
+          <g class="giro-orbita giro-orbita-a">
+            <circle class="giro-fio is-azul" cx="320" cy="320" r="304" pathLength="100"/>
+            <circle class="giro-fio is-menta" cx="392" cy="262" r="214" pathLength="100"/>
+            <circle class="giro-fio is-suave" cx="300" cy="348" r="250" pathLength="100"/>
+          </g>
+          <g class="giro-orbita giro-orbita-b">
+            <circle class="giro-fio is-azul" cx="246" cy="380" r="172" pathLength="100"/>
+            <circle class="giro-fio is-menta" cx="424" cy="404" r="118" pathLength="100"/>
+            <circle class="giro-fio is-suave" cx="338" cy="300" r="94" pathLength="100"/>
+          </g>
+          <circle class="giro-arco" cx="320" cy="320" r="150" pathLength="100" stroke="url(#giro-degrade)"/>
+          <circle class="giro-pingo" cx="320" cy="320" r="16" fill="url(#giro-degrade)"/>
+        </svg>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-selo">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="brilho">Instituição autorizada pelo Banco Central do Brasil</span>
+            <!-- PREENCHER: tipo de instituição e ato de autorização, igual ao cadastro do BCB -->
+            <span class="ph">[tipo de instituição e nº do ato de autorização]</span>
+          </p>
+
+          <h1 class="hero-title" id="hero-titulo" data-split>Crédito negado não precisa ser o ponto final<span class="ponto">.</span></h1>
+
+          <p class="hero-lead">A GiroCred faz uma análise de crédito responsável, que considera sua renda e sua realidade, não só o score. Você faz a cotação online e recebe a proposta com todos os custos antes de decidir.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#cotacao" data-magnet>Fazer minha cotação</a>
+            <a class="btn btn-ghost btn-lg" href="#como-funciona">Ver como funciona</a>
+          </div>
+
+          <p class="hero-note">A cotação é gratuita e não obriga a contratar. Crédito sujeito a análise.</p>
+        </div>
+      </div>
+
+      <div class="trust" data-marquee>
+        <div class="trust-rail">
+          <ul class="trust-track">
+            <li>Nenhum valor cobrado antes da liberação</li>
+            <li>CET e total a pagar informados antes da assinatura</li>
+            <li>Análise que vai além do score</li>
+            <li>Seus dados usados só para o seu pedido</li>
+            <li>Cotação online em poucos minutos</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COMO FUNCIONA ===================== -->
+    <section class="section section-menta" id="como-funciona" aria-labelledby="como-titulo">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="como-titulo">Como funciona</h2>
+          <p>Três etapas. Você só se compromete quando assinar o contrato.</p>
+        </div>
+        <ol class="steps" data-steps>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Faça a cotação</h3>
+            <p>Diga quanto precisa e em quantas parcelas, e preencha alguns dados básicos. Leva poucos minutos.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Análise responsável</h3>
+            <p>Consultamos os birôs de crédito e, com sua autorização, o SCR do Banco Central. Também olhamos sua renda e seus compromissos. O score conta, mas não decide sozinho.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Proposta e liberação</h3>
+            <p>Se houver proposta para você, ela chega por escrito com taxa de juros, CET, parcelas e total a pagar. O dinheiro só é liberado depois que você aceita e assina.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== CRÉDITO NEGADO / ANÁLISE ===================== -->
+    <section class="section" id="analise" aria-labelledby="analise-titulo">
+      <div class="container analise-grid">
+        <div class="analise-texto">
+          <h2 id="analise-titulo">Recebeu um não em outro lugar?</h2>
+          <p>Muitos pedidos são recusados por regras automáticas que olham quase só para o score. Aqui, o score é uma das informações, não a única.</p>
+          <p>Ter restrição no CPF também não impede o pedido: ela entra na análise junto com o resto.</p>
+          <p class="analise-aviso">Isso não significa aprovação para todos. Se a parcela não couber no seu orçamento, a resposta pode ser não. E, se a decisão for automatizada, você pode pedir a revisão e conhecer os principais critérios usados.</p>
+        </div>
+        <div class="analise-lista">
+          <!-- AJUSTAR à política de crédito real da GiroCred -->
+          <h3>O que entra na análise</h3>
+          <ul class="check-list">
+            <li><strong>Sua renda</strong> e de onde ela vem.</li>
+            <li><strong>Seus compromissos atuais</strong>, para saber quanto da renda já está comprometido.</li>
+            <li><strong>Seu histórico</strong> nos birôs de crédito e no SCR do Banco Central.</li>
+            <li><strong>O valor e o prazo</strong> que você pediu, para a parcela caber no orçamento.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COTAÇÃO ===================== -->
+    <section class="section section-neve" id="cotacao" aria-labelledby="cotacao-titulo">
+      <div class="container cotacao-grid">
+        <div class="cotacao-head">
+          <h2 id="cotacao-titulo">Faça sua cotação</h2>
+          <p>Gratuita e sem compromisso. Você revisa tudo antes de enviar.</p>
+          <!-- Aviso de superendividamento: Lei PA nº 10.891/2025, art. 1º, IV; Lei TO nº 5.008/2026, art. 1º, IV e parágrafo único; CDC, arts. 54-B a 54-D. Não remover sem o jurídico. -->
+          <div class="alerta-credito" role="note" aria-labelledby="alerta-credito-titulo">
+            <h3 id="alerta-credito-titulo">Antes de pedir, faça as contas</h3>
+            <p>Um empréstimo compromete parte da sua renda por meses. Some as parcelas que você já paga e veja se ainda sobra o suficiente para moradia, comida, contas e remédios.</p>
+            <p>Dívida maior do que a renda aguenta leva ao superendividamento. Se você é aposentado, pensionista ou tem 60 anos ou mais, peça só o que precisa e não contrate por pressão de ninguém.</p>
+            <p>Já está com dificuldade para pagar? O Procon e a Defensoria Pública podem ajudar a renegociar suas dívidas.</p>
+          </div>
+        </div>
+
+        <aside class="dados-aviso" aria-labelledby="dados-titulo">
+          <h3 id="dados-titulo">O que fazemos com seus dados</h3>
+          <ul>
+            <li>Usamos seus dados para analisar o pedido, preparar a proposta e prevenir fraudes.</li>
+            <li>Consultamos birôs de crédito (<span class="ph">[nomes dos birôs]</span>) e, com sua autorização, o SCR do Banco Central.</li>
+            <li>Não vendemos seus dados. Só compartilhamos com quem participa da análise.</li>
+            <li>Se você não contratar, apagamos seus dados em até <span class="ph">[prazo de retenção]</span>, salvo obrigação legal.</li>
+            <li>Para acessar, corrigir ou excluir seus dados, fale com nosso encarregado: <span class="ph">[e-mail do encarregado]</span>.</li>
+          </ul>
+          <p><a href="privacidade.html" target="_blank" rel="noopener">Ler o Aviso de Privacidade completo<span class="visually-hidden"> (abre em nova aba)</span></a></p>
+        </aside>
+
+        <div class="form-card" data-spotlight>
+          <p class="noscript-only">Para fazer a cotação online, ative o JavaScript do navegador. Se preferir, fale com a gente pelo <span class="ph">[telefone do SAC]</span>.</p>
+
+          <!--
+            ENVIO: POST em JSON para o endereço do atributo action.
+            data-demo="false" = envio real para o back-end (app-back). Use "true" só para testar a página sem servidor.
+            data-versao-textos = versão dos textos de autorização exibidos; o servidor deve guardá-la com a data e hora do aceite.
+          -->
+          <form class="quote-form" id="form-cotacao" action="/api/cotacao" method="post" novalidate autocomplete="on" data-quote-form data-demo="false" data-versao-textos="cotacao-v1-2026-12">
+            <ol class="stepper">
+              <li class="stepper-item is-current" aria-current="step" data-stepper-item><span class="stepper-dot" aria-hidden="true">1</span><span class="stepper-label">Simulação</span></li>
+              <li class="stepper-item" data-stepper-item><span class="stepper-dot" aria-hidden="true">2</span><span class="stepper-label">Seus dados</span></li>
+              <li class="stepper-item" data-stepper-item><span class="stepper-dot" aria-hidden="true">3</span><span class="stepper-label">Revisão</span></li>
+            </ol>
+
+            <div class="form-errors" tabindex="-1" role="alert" data-error-summary hidden></div>
+
+            <!-- Etapa 1 -->
+            <fieldset class="form-step is-active" data-step>
+              <legend><span class="step-title" tabindex="-1">Quanto você precisa?</span></legend>
+              <div class="fields">
+                <div class="field">
+                  <label for="valor">Valor desejado</label>
+                  <!-- Limites opcionais: data-min / data-max (em reais), conforme a política comercial -->
+                  <div class="input-prefix">
+                    <span aria-hidden="true">R$</span>
+                    <input class="input" id="valor" name="valor" type="text" inputmode="numeric" autocomplete="off" required data-mask="currency" data-min="" data-max="" aria-describedby="valor-dica valor-erro">
+                  </div>
+                  <p class="field-hint" id="valor-dica">Só números. Ex.: 2.500</p>
+                  <p class="field-error" id="valor-erro" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="parcelas">Em quantas parcelas mensais?</label>
+                  <input class="input" id="parcelas" name="parcelas" type="text" inputmode="numeric" autocomplete="off" required data-mask="int" data-max="" aria-describedby="parcelas-dica parcelas-erro">
+                  <p class="field-hint" id="parcelas-dica">As condições exatas vêm na proposta.</p>
+                  <p class="field-error" id="parcelas-erro" hidden></p>
+                </div>
+              </div>
+              <div class="form-nav">
+                <button type="button" class="btn btn-primary" data-next>Continuar</button>
+              </div>
+            </fieldset>
+
+            <!-- Etapa 2 -->
+            <fieldset class="form-step" data-step>
+              <legend><span class="step-title" tabindex="-1">Seus dados</span></legend>
+              <div class="fields">
+                <div class="field field-full">
+                  <label for="nome">Nome completo</label>
+                  <input class="input" id="nome" name="nome" type="text" autocomplete="name" required maxlength="120" aria-describedby="nome-erro">
+                  <p class="field-error" id="nome-erro" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="cpf">CPF</label>
+                  <input class="input" id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" required data-mask="cpf" placeholder="000.000.000-00" aria-describedby="cpf-dica cpf-erro">
+                  <p class="field-hint" id="cpf-dica">Usado para consultar seu histórico de crédito.</p>
+                  <p class="field-error" id="cpf-erro" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="nascimento">Data de nascimento</label>
+                  <input class="input" id="nascimento" name="nascimento" type="text" inputmode="numeric" autocomplete="bday" required data-mask="date" placeholder="DD/MM/AAAA" aria-describedby="nascimento-dica nascimento-erro">
+                  <p class="field-hint" id="nascimento-dica">Para confirmar sua identidade e a idade mínima.</p>
+                  <p class="field-error" id="nascimento-erro" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="celular">Celular com DDD</label>
+                  <input class="input" id="celular" name="celular" type="text" inputmode="tel" autocomplete="tel-national" required data-mask="phone" placeholder="(00) 00000-0000" aria-describedby="celular-erro">
+                  <p class="field-error" id="celular-erro" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="email">E-mail</label>
+                  <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required maxlength="160" aria-describedby="email-dica email-erro">
+                  <p class="field-hint" id="email-dica">A proposta chega por aqui, por escrito.</p>
+                  <p class="field-error" id="email-erro" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="faixa_renda">Renda mensal</label>
+                  <!-- AJUSTAR as faixas à política de crédito -->
+                  <select class="select" id="faixa_renda" name="faixa_renda" required aria-describedby="faixa_renda-dica faixa_renda-erro">
+                    <option value="">Selecione</option>
+                    <option value="ate-1500">Até R$ 1.500</option>
+                    <option value="1501-3000">De R$ 1.501 a R$ 3.000</option>
+                    <option value="3001-5000">De R$ 3.001 a R$ 5.000</option>
+                    <option value="5001-10000">De R$ 5.001 a R$ 10.000</option>
+                    <option value="acima-10000">Acima de R$ 10.000</option>
+                  </select>
+                  <p class="field-hint" id="faixa_renda-dica">Uma faixa basta nesta etapa.</p>
+                  <p class="field-error" id="faixa_renda-erro" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="ocupacao">Ocupação principal</label>
+                  <select class="select" id="ocupacao" name="ocupacao" required aria-describedby="ocupacao-erro">
+                    <option value="">Selecione</option>
+                    <option value="clt">Empregado com carteira assinada</option>
+                    <option value="servidor">Servidor público</option>
+                    <option value="autonomo">Autônomo ou trabalho informal</option>
+                    <option value="empresario">Empresário ou MEI</option>
+                    <option value="aposentado">Aposentado ou pensionista</option>
+                    <option value="outra">Outra</option>
+                  </select>
+                  <p class="field-error" id="ocupacao-erro" hidden></p>
+                </div>
+              </div>
+              <!-- Armadilha para robôs: pessoas não veem este campo. -->
+              <div class="hp" aria-hidden="true">
+                <label for="website">Deixe este campo em branco</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="form-nav">
+                <button type="button" class="btn btn-ghost" data-prev>Voltar</button>
+                <button type="button" class="btn btn-primary" data-next>Continuar</button>
+              </div>
+            </fieldset>
+
+            <!-- Etapa 3 -->
+            <fieldset class="form-step" data-step>
+              <legend><span class="step-title" tabindex="-1">Revise e autorize</span></legend>
+
+              <div class="resumo" role="group" aria-label="Resumo dos dados informados" data-summary></div>
+
+              <div class="consent">
+                <div class="check">
+                  <input id="autorizacao_scr" name="autorizacao_scr" type="checkbox" required data-error-label="Autorização de consulta ao SCR" aria-describedby="autorizacao_scr-erro">
+                  <!-- REVISAR com o jurídico: texto da autorização de consulta ao SCR (Resolução CMN nº 5.037/2022, art. 12) -->
+                  <label for="autorizacao_scr">Autorizo a <span class="ph">[razão social]</span> a consultar as informações sobre operações de crédito em meu nome no Sistema de Informações de Créditos (SCR) do Banco Central do Brasil, para analisar este pedido. Esta autorização vale também para as instituições que adquirirem ou receberem em garantia, ou manifestarem interesse em adquirir ou receber em garantia, operações de crédito de minha responsabilidade. <a href="scr.html" target="_blank" rel="noopener">Saiba o que é o SCR<span class="visually-hidden"> (abre em nova aba)</span></a>.</label>
+                </div>
+                <p class="field-error" id="autorizacao_scr-erro" hidden></p>
+
+                <div class="check">
+                  <input id="declaracao_titular" name="declaracao_titular" type="checkbox" required data-error-label="Confirmação dos dados" aria-describedby="declaracao_titular-erro">
+                  <label for="declaracao_titular">Confirmo que os dados informados são meus e verdadeiros e que tenho 18 anos ou mais.</label>
+                </div>
+                <p class="field-error" id="declaracao_titular-erro" hidden></p>
+
+                <p class="info-box">Para analisar o pedido, também consultamos birôs de crédito (<span class="ph">[nomes dos birôs]</span>). Essa consulta tem como base a proteção do crédito, prevista na LGPD (art. 7º, X), e é necessária: sem ela não conseguimos avaliar o pedido.</p>
+
+                <div class="check check-optional">
+                  <input id="marketing_optin" name="marketing_optin" type="checkbox">
+                  <label for="marketing_optin">Quero receber ofertas e novidades da GiroCred por e-mail, SMS ou WhatsApp. Opcional: você pode cancelar quando quiser.</label>
+                </div>
+              </div>
+
+              <p class="form-legal">Enviar o pedido não gera cobrança nem contrato. Você só contrata se aceitar a proposta. Veja como tratamos seus dados no <a href="privacidade.html" target="_blank" rel="noopener">Aviso de Privacidade<span class="visually-hidden"> (abre em nova aba)</span></a>.</p>
+
+              <div class="form-nav">
+                <button type="button" class="btn btn-ghost" data-prev>Voltar</button>
+                <button type="submit" class="btn btn-primary" data-submit>Enviar para análise</button>
+              </div>
+            </fieldset>
+          </form>
+
+          <div class="form-success" data-success tabindex="-1" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Pedido enviado</h3>
+            <p>Recebemos sua cotação. A resposta chega por e-mail ou pelo celular em até <span class="ph">[prazo de resposta]</span>.</p>
+            <p data-protocolo hidden></p>
+            <p>Lembre-se: a GiroCred nunca pede pagamento antecipado para liberar empréstimo.</p>
+            <p class="ph demo-aviso" data-demo-aviso hidden>Modo de demonstração: nenhum dado foi enviado. Configure o envio (data-demo="false") antes de publicar.</p>
+          </div>
+        </div>
+
+        <aside class="exemplo" id="exemplo-custos" aria-labelledby="exemplo-titulo">
+          <!-- OBRIGATÓRIO preencher com números reais aprovados pelo jurídico (CDC, art. 54-B, § 3º) ou retirar ofertas de crédito da página. -->
+          <h3 id="exemplo-titulo">Exemplo de custos</h3>
+          <p>Empréstimo de R$ <span class="ph">[valor]</span> em <span class="ph">[nº]</span> parcelas mensais de R$ <span class="ph">[valor da parcela]</span>. Taxa de juros de <span class="ph">[x]</span>% ao mês (<span class="ph">[y]</span>% ao ano). Custo Efetivo Total (CET) de <span class="ph">[z]</span>% ao ano. Total a pagar: R$ <span class="ph">[total]</span>. Agente financiador: <span class="ph">[razão social]</span>.</p>
+          <p>Exemplo ilustrativo. As condições de cada pedido dependem da análise de crédito e são informadas na proposta, antes da contratação, com validade mínima de 2 dias.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE ===================== -->
+    <section class="section section-azul" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="container sobre-grid">
+        <div class="sobre-texto">
+          <h2 id="sobre-titulo">Sobre a GiroCred</h2>
+
+          <div class="missao">
+            <h3 class="sobre-rotulo">Missão</h3>
+            <p class="missao-frase">Tornar o sonho de empreender possível.</p>
+            <p>Apoiamos o pequeno e o micro empreendedor que muitas vezes não encontra espaço nas grandes instituições. Sabemos que começar é desafiador e que o dinheiro na hora certa pode transformar uma ideia em um grande negócio.</p>
+            <p>Por isso, oferecemos crédito com análise justa, condições claras e o atendimento de quem entende a sua realidade.</p>
+          </div>
+        </div>
+
+        <div class="valores-bloco">
+          <h3 class="sobre-rotulo">Valores</h3>
+          <dl class="valores">
+            <div>
+              <dt>Transparência</dt>
+              <dd>Sem letra miúda. Tudo no preto e no branco: taxa de juros, CET e total a pagar por escrito, antes da assinatura.</dd>
+            </div>
+            <div>
+              <dt>Respeito</dt>
+              <dd>Atenção, dignidade e compromisso com todo negócio, grande ou pequeno. Sem pressão para contratar.</dd>
+            </div>
+            <div>
+              <dt>Olhar humano</dt>
+              <dd>Vamos além dos números: levamos em conta o seu momento e o seu sonho para chegar a uma oferta justa.</dd>
+            </div>
+            <div>
+              <dt>Responsabilidade</dt>
+              <dd>Avaliamos a sua capacidade de pagamento e não incentivamos crédito além do necessário.</dd>
+            </div>
+            <div>
+              <dt>Proximidade</dt>
+              <dd>Atendimento direto, acessível e sem complicação, do primeiro contato até a quitação.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="instituicao" aria-labelledby="inst-titulo">
+          <div class="circulos" aria-hidden="true"></div>
+          <h3 id="inst-titulo">Dados da instituição</h3>
+          <dl>
+            <div><dt>Razão social</dt><dd><span class="ph">[razão social]</span></dd></div>
+            <div><dt>CNPJ</dt><dd><span class="ph">[00.000.000/0000-00]</span></dd></div>
+            <div><dt>Tipo de instituição</dt><dd><span class="ph">[ex.: sociedade de crédito direto]</span></dd></div>
+            <div><dt>Autorização do Banco Central</dt><dd><span class="ph">[ato, número e data]</span></dd></div>
+            <div><dt>Endereço</dt><dd><span class="ph">[endereço completo]</span></dd></div>
+          </dl>
+          <p>Seguimos as normas do Banco Central, o Código de Defesa do Consumidor e a Lei Geral de Proteção de Dados.</p>
+          <p>Você pode conferir se uma instituição é autorizada no site do Banco Central, em <a href="https://www.bcb.gov.br/meubc/encontreinstituicao" target="_blank" rel="noopener noreferrer">Encontre uma instituição<span class="visually-hidden"> (site do Banco Central, abre em nova aba)</span></a>.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== GOLPES ===================== -->
+    <section class="golpes" id="seguranca" aria-labelledby="golpes-titulo">
+      <div class="circulos" aria-hidden="true"></div>
+      <div class="container golpes-inner">
+        <svg class="golpes-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M32 6l20 8v14c0 13-8.5 23.5-20 28-11.5-4.5-20-15-20-28V14l20-8z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M32 20v14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="32" cy="42" r="2.4" fill="currentColor"/>
+        </svg>
+        <div>
+          <h2 id="golpes-titulo">A GiroCred nunca pede dinheiro para liberar empréstimo</h2>
+          <p>Não cobramos depósito, Pix, boleto nem “taxa de liberação”. Também não pedimos senhas nem códigos recebidos por SMS. Se alguém fizer isso em nosso nome, é golpe: não pague e avise a gente pelos canais oficiais.</p>
+          <p>Canais oficiais: site <span class="ph">[domínio oficial]</span>, telefone <span class="ph">[número]</span> e WhatsApp <span class="ph">[número verificado]</span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DÚVIDAS ===================== -->
+    <section class="section" id="duvidas" aria-labelledby="faq-titulo">
+      <div class="container faq-grid">
+        <div class="section-head">
+          <h2 id="faq-titulo">Dúvidas frequentes</h2>
+          <p>Não achou a resposta? Fale com o <a href="#atendimento">nosso atendimento</a>.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" data-accordion>
+            <summary>Quem pode pedir?</summary>
+            <div class="faq-body"><div>
+              <p>Pessoas com 18 anos ou mais, com CPF próprio. A aprovação depende da análise de crédito. <span class="ph">[outros requisitos da política de crédito, se houver]</span></p>
+            </div></div>
+          </details>
+
+          <details class="faq-item" data-accordion>
+            <summary>Tive crédito negado em outro lugar. Vale a pena pedir?</summary>
+            <div class="faq-body"><div>
+              <p>Vale. Um não em outra instituição não impede a análise aqui, porque olhamos também sua renda e seus compromissos, não só o score.</p>
+              <p>Mas também não garante aprovação: se a parcela não couber no seu orçamento, a resposta pode ser não.</p>
+            </div></div>
+          </details>
+
+          <details class="faq-item" data-accordion>
+            <summary>Estou com o nome negativado. Posso pedir?</summary>
+            <div class="faq-body"><div>
+              <p>Pode. A restrição no CPF entra na análise junto com as outras informações. Sempre consultamos os birôs de crédito e avaliamos sua situação financeira antes de fazer qualquer proposta.</p>
+            </div></div>
+          </details>
+
+          <details class="faq-item" data-accordion>
+            <summary>Como é feita a análise?</summary>
+            <div class="faq-body"><div>
+              <p>Consultamos birôs de crédito (<span class="ph">[nomes dos birôs]</span>) e, com sua autorização, o SCR do Banco Central. Também consideramos sua renda, seus compromissos e o valor e o prazo pedidos.</p>
+              <p>Se a decisão for tomada de forma automatizada, você pode pedir a revisão e conhecer os principais critérios usados.</p>
+            </div></div>
+          </details>
+
+          <details class="faq-item" data-accordion>
+            <summary>Quais são os juros? Quanto vou pagar?</summary>
+            <div class="faq-body"><div>
+              <p>Depende da análise e do prazo escolhido. Antes de contratar, você recebe por escrito: valor liberado, número e valor das parcelas, taxa de juros ao mês e ao ano, Custo Efetivo Total (CET), encargos por atraso e o total a pagar.</p>
+              <p><a href="#exemplo-custos">Veja um exemplo de custos</a>.</p>
+            </div></div>
+          </details>
+
+          <details class="faq-item" data-accordion>
+            <summary>Preciso pagar alguma taxa para liberar o dinheiro?</summary>
+            <div class="faq-body"><div>
+              <p>Não. Nenhum valor é cobrado antes da liberação. Se alguém pedir depósito, Pix ou boleto para “liberar” seu empréstimo em nome da GiroCred, é golpe. Não pague e avise a gente.</p>
+            </div></div>
+          </details>
+
+          <details class="faq-item" data-accordion>
+            <summary>Quanto tempo demora?</summary>
+            <div class="faq-body"><div>
+              <p>A resposta da análise chega em até <span class="ph">[prazo]</span>. Depois que você aceita a proposta e assina o contrato, o valor é liberado em até <span class="ph">[prazo]</span>.</p>
+            </div></div>
+          </details>
+
+          <details class="faq-item" data-accordion>
+            <summary>Posso quitar antes do prazo?</summary>
+            <div class="faq-body"><div>
+              <p>Pode. A lei garante a quitação antecipada, total ou parcial, com redução proporcional dos juros e dos demais acréscimos (Código de Defesa do Consumidor, art. 52, § 2º).</p>
+            </div></div>
+          </details>
+
+          <details class="faq-item" data-accordion>
+            <summary>Como vocês protegem meus dados?</summary>
+            <div class="faq-body"><div>
+              <p>Pedimos só o necessário para a análise, usamos conexão criptografada e restringimos o acesso a quem trabalha no seu pedido. Não vendemos dados. Este site não usa cookies de publicidade nem rastreadores de terceiros.</p>
+            </div></div>
+          </details>
+
+          <details class="faq-item" data-accordion>
+            <summary>Como peço acesso, correção ou exclusão dos meus dados?</summary>
+            <div class="faq-body"><div>
+              <p>Sem custo, pelo canal do nosso encarregado de dados: <span class="ph">[e-mail do encarregado]</span>. Você pode pedir confirmação, acesso, correção, exclusão, informação sobre compartilhamento e revogação de autorizações.</p>
+              <p>Também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD) ou aos órgãos de defesa do consumidor. Detalhes no <a href="privacidade.html">Aviso de Privacidade</a>.</p>
+            </div></div>
+          </details>
+
+          <details class="faq-item" data-accordion>
+            <summary>Como falo com a GiroCred?</summary>
+            <div class="faq-body"><div>
+              <p>Pelo SAC, no <span class="ph">[telefone]</span> (<span class="ph">[horário]</span>), ou pelo e-mail <span class="ph">[e-mail de atendimento]</span>. Se o atendimento não resolver, fale com a Ouvidoria, gratuita, no <span class="ph">[0800]</span>.</p>
+            </div></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="site-footer" id="atendimento">
+    <div class="circulos" aria-hidden="true"></div>
+    <div class="container">
+      <p class="footer-frase">Crédito justo, claro e humano para quem faz o Brasil girar.</p>
+    </div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#topo">
+          <img class="brand-logo" src="assets/img/logo-girocred.svg" alt="GiroCred – início da página" width="3690" height="778">
+        </a>
+        <p>Empréstimo pessoal com análise responsável.</p>
+      </div>
+
+      <nav aria-labelledby="rodape-transparencia">
+        <h2 id="rodape-transparencia">Transparência</h2>
+        <ul class="footer-links">
+          <li><a href="privacidade.html">Aviso de Privacidade</a></li>
+          <li><a href="meus-dados.html">Seus dados: cópia, correção e ofertas</a></li>
+          <li><a href="termos.html">Termos de Uso</a></li>
+          <li><a href="scr.html">Sobre o SCR do Banco Central</a></li>
+          <li><a href="#exemplo-custos">Exemplo de custos</a></li>
+          <li><a href="#seguranca">Como evitar golpes</a></li>
+          <li><a class="acess-rodape" href="acessibilidade.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="6.6" r="1.6" fill="currentColor"/><path d="M6.6 9.4c1.9.5 3.6.8 5.4.8s3.5-.3 5.4-.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 10.4V14m0 0l-2.4 4.4M12 14l2.4 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Acessibilidade</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-atend">
+        <h2>Atendimento</h2>
+        <dl>
+          <!-- SAC (Decreto nº 13.135/2026, arts. 9º, 12 e 14): telefone obrigatório, com atendente das 8h às 20h todos os dias, e ao menos um canal on-line 24 horas, com atendente das 8h às 20h todos os dias. Divulgar os dois aqui. -->
+          <div><dt>SAC</dt><dd><span class="ph">[telefone]</span> e <span class="ph">[chat ou outro canal on-line]</span></dd></div>
+          <div><dt>Ouvidoria (ligação gratuita)</dt><dd><span class="ph">[0800]</span></dd></div>
+          <div><dt>Encarregado de dados (LGPD)</dt><dd><span class="ph">[nome]</span>, <span class="ph">[e-mail]</span></dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="container footer-legal">
+      <p><span class="ph">[Razão social]</span>, CNPJ <span class="ph">[00.000.000/0000-00]</span>, <span class="ph">[endereço completo]</span>. <span class="ph">[Tipo de instituição]</span> autorizada a funcionar pelo Banco Central do Brasil, <span class="ph">[ato de autorização]</span>.</p>
+      <p>Crédito sujeito a análise. A taxa de juros, o CET, as parcelas e o total a pagar de cada proposta são informados antes da contratação.</p>
+      <p>Este site não usa cookies de publicidade nem rastreadores de terceiros. As visitas são contadas de forma anônima, sem cookie.</p>
+      <p>© 2026 GiroCred</p>
+    </div>
+  </footer>
+</body>
+</html>

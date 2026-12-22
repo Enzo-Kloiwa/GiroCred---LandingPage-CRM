@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Acessibilidade | GiroCred</title>
+  <meta name="description" content="Como o site da GiroCred foi feito para ser usado por todas as pessoas e como avisar se encontrar uma barreira.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="doc-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/img/logo-girocred.svg" alt="GiroCred – página inicial" width="3690" height="778">
+      </a>
+      <a href="index.html">Voltar para o site</a>
+    </div>
+  </header>
+
+  <main id="conteudo" class="doc-main">
+    <div class="circulos" aria-hidden="true"></div>
+    <article class="container doc">
+      <h1>Acessibilidade</h1>
+      <p class="doc-meta">Atualizado em <span class="ph">[data]</span>.</p>
+
+      <p>Queremos que qualquer pessoa consiga pedir uma cotação na GiroCred, inclusive quem usa leitor de tela, navega só pelo teclado, amplia a tela ou prefere menos animação. É também o que pede a Lei Brasileira de Inclusão (Lei nº 13.146/2015, art. 63).</p>
+
+      <h2>O que o site já faz</h2>
+      <ul>
+        <li>Segue as diretrizes internacionais WCAG 2.2, nível AA, verificadas com a ferramenta automática axe-core.</li>
+        <li>Funciona inteiro pelo teclado, com foco sempre visível e atalho para pular direto ao conteúdo.</li>
+        <li>Textos com contraste alto: o texto principal passa de 14:1, bem acima do mínimo de 4,5:1.</li>
+        <li>Formulário com rótulos, instruções e mensagens de erro que dizem como corrigir, lidas pelos leitores de tela.</li>
+        <li>Animações desligam sozinhas quando o celular ou o computador está configurado para reduzir movimento.</li>
+        <li>Fonte Lexend, desenhada para facilitar a leitura.</li>
+      </ul>
+
+      <h2>Encontrou uma barreira?</h2>
+      <p>Conte para a gente o que aconteceu e em qual página, pelo e-mail <span class="ph">[e-mail de atendimento]</span> ou pelo SAC <span class="ph">[telefone]</span>. Se precisar, fazemos a cotação com você pelo atendimento.</p>
+
+      <h2>Limitações conhecidas</h2>
+      <p><span class="ph">[Registrar aqui qualquer limitação encontrada em testes com usuários ou leitores de tela.]</span></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-legal">
+      <p><span class="ph">[Razão social]</span>, CNPJ <span class="ph">[00.000.000/0000-00]</span>.</p>
+      <ul class="doc-links">
+        <li><a href="index.html">Voltar para o site</a></li>
+        <li><a href="privacidade.html">Aviso de Privacidade</a></li>
+        <li><a href="meus-dados.html">Seus dados</a></li>
+        <li><a href="termos.html">Termos de Uso</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
