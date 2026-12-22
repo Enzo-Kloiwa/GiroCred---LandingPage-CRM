@@ -25,7 +25,7 @@
 
 | Camada | Ferramenta | Para quê |
 |---|---|---|
-| Linguagem | Python 3.11+ | Back-end e comandos de administração |
+| Linguagem | Python 3.12+ | Back-end e comandos de administração |
 | API | FastAPI e Starlette | Rotas do site e do CRM |
 | Servidor | Uvicorn | Execução local |
 | Validação | Pydantic | Conferência dos dados no servidor |
@@ -36,6 +36,7 @@
 | Front-end | HTML, CSS e JavaScript puro | Site e painel, sem framework |
 | Tipografia | Inter Tight e Instrument Serif (licença OFL) | Identidade visual |
 | Hospedagem | Vercel | Publicação |
+| Dependências | uv | Versões fixas, iguais no desenvolvimento e na produção |
 | Testes | pytest e HTTPX | Testes automatizados |
 | Segurança | pip-audit, Bandit, Gitleaks e OWASP ZAP | Dependências, código, segredos e aplicação em execução |
 
@@ -66,6 +67,8 @@ py -m app
 O site abre em `http://127.0.0.1:8000`. O comando `iniciar` gera um `.env` local com chaves próprias, que não deve ser versionado.
 
 Testes: `py -m pytest`
+
+As dependências têm versões fixas em `requirements.txt`, as mesmas usadas na produção. Para atualizar, siga o cabeçalho de `app-back/requirements.in`.
 
 ## Direitos
 

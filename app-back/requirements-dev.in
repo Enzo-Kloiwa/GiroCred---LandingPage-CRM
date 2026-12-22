@@ -1,0 +1,7 @@
+# Dependências de desenvolvimento e testes. Mantém as mesmas versões de requirements.txt.
+-c requirements.txt
+-r requirements.in
+pytest>=8
+httpx>=0.27
+# opcional: QR code do 2FA no terminal
+# qrcode>=7.4

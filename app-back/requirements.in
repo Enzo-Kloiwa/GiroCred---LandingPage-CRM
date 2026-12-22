@@ -1,0 +1,16 @@
+# Dependências diretas do back-end do GiroCred (Python 3.12+).
+# As versões exatas ficam em requirements.txt, gerado a partir deste arquivo.
+# Para atualizar, edite este arquivo e rode nesta pasta:
+#   uv pip compile requirements.in --universal --python-version 3.12 -o requirements.txt
+#   uv pip compile requirements-dev.in --universal --python-version 3.12 -o requirements-dev.txt
+# Depois rode os testes e o pip-audit antes de publicar.
+fastapi>=0.115,<1.0
+uvicorn>=0.30,<1.0
+sqlalchemy>=2.0,<3.0
+argon2-cffi>=23.1
+pyotp>=2.9
+cryptography>=42
+# QR code do 2 fatores na tela de convite (puro Python, sem dependências):
+segno>=1.6,<2
+# PostgreSQL (produção na Vercel + Neon; também usado pelos comandos de administração):
+psycopg[binary]>=3.2,<4
