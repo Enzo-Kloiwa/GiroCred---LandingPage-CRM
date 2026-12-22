@@ -1,0 +1,48 @@
+# Dependencias
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build
+dist/
+build/
+.next/
+out/
+coverage/
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Banco local
+*.sqlite
+*.sqlite3
+*.db
+
+# Claude Code local
+.claude/settings.local.json
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Dados, segredos e material interno: nunca versionar
+dados/
+*.db-shm
+*.db-wal
+*.eml
+publicacao/
+.vercel/
+.pytest_cache/
+docs/
+*.tar.gz
+*.pdf
+*.docx

@@ -1,0 +1,11 @@
+# GiroCred back-end (Python 3.11+)
+fastapi>=0.115,<1.0
+uvicorn>=0.30,<1.0
+sqlalchemy>=2.0,<3.0
+argon2-cffi>=23.1
+pyotp>=2.9
+cryptography>=42
+# QR code do 2 fatores na tela de convite (puro Python, sem dependências):
+segno>=1.6,<2
+# PostgreSQL (produção na Vercel + Neon; também usado pelos comandos de administração):
+psycopg[binary]>=3.2,<4
