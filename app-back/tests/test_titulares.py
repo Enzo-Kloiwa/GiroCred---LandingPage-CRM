@@ -163,3 +163,46 @@ def test_copia_nao_entrega_provas_scr_de_pedido_excluido(ctx):
     token = re.search(r"#t=([A-Za-z0-9_-]+)", ctx.app.state.correio.caixa[-1].get_content()).group(1)
     dados = ctx.cliente.post("/api/meus-dados/abrir", json={"token": token}, headers={"Origin": ORIGEM}).json()["dados"]
     assert "provas_de_autorizacao_scr_guardadas" not in dados
+
+
+def _pedir_de_outro_site(ctx, rota="/api/meus-dados"):
+    return ctx.cliente.post(rota, content="x", headers={"Origin": "https://outro-site.example",
+                                                        "Content-Type": "text/plain"})
+
+
+def test_pedido_de_outro_site_nao_gasta_o_limite(ctx):
+    for _ in range(6):
+        assert _pedir_de_outro_site(ctx).status_code == 415
+    for _ in range(2):
+        r = ctx.cliente.post("/api/meus-dados", json={"cpf": CPF, "email": EMAIL, "tipo": "copia"},
+                             headers={"Origin": "https://outro-site.example"})
+        assert r.status_code == 403
+    assert _pedir(ctx).status_code == 202
+
+
+def test_link_de_outro_site_nao_gasta_o_limite(ctx):
+    enviar_cotacao(ctx)
+    ctx.app.state.correio.caixa.clear()
+    assert _pedir(ctx).status_code == 202
+    token = _link(ctx)
+    for _ in range(21):
+        assert _pedir_de_outro_site(ctx, "/api/meus-dados/abrir").status_code == 410
+    assert _abrir(ctx, token).status_code == 200
+
+
+def test_cpf_com_outros_emails_nao_bloqueia_o_titular(ctx):
+    for i in range(3):
+        assert _pedir(ctx, email=f"outra{i}@exemplo.com.br").status_code == 202
+    assert _pedir(ctx).status_code == 202
+
+
+def test_teto_diario_so_por_cpf(tmp_path):
+    from conftest import montar
+    ctx = montar(tmp_path, na_vercel=True)
+
+    def pedir(i):
+        return ctx.cliente.post("/api/meus-dados", json={"cpf": CPF, "email": f"p{i}@exemplo.com.br", "tipo": "copia"},
+                                headers={"Origin": ORIGEM, "X-Forwarded-For": f"198.51.100.{i + 1}"})
+    for i in range(10):                     # um IP por pedido: o limite por IP não interfere
+        assert pedir(i).status_code == 202
+    assert pedir(50).status_code == 429

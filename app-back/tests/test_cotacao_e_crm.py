@@ -52,6 +52,19 @@ def test_limite_por_cpf(ctx):
     assert enviar_cotacao(ctx).status_code == 429
 
 
+def test_cpf_usado_com_outro_email_nao_bloqueia_o_titular(ctx):
+    for i in range(3):
+        assert enviar_cotacao(ctx, email=f"outra{i}@exemplo.com.br").status_code == 201
+    assert enviar_cotacao(ctx).status_code == 201                  # o titular, com o próprio e-mail
+
+
+def test_teto_diario_so_por_cpf(tmp_path):
+    ctx = montar(tmp_path, limite_cotacoes_cpf_teto_dia=5)
+    for i in range(5):
+        assert enviar_cotacao(ctx, email=f"pessoa{i}@exemplo.com.br").status_code == 201
+    assert enviar_cotacao(ctx, email="mais.uma@exemplo.com.br").status_code == 429
+
+
 def test_limite_por_ip(tmp_path):
     ctx = montar(tmp_path, limite_cotacoes_ip_hora=5)
     for i in range(5):

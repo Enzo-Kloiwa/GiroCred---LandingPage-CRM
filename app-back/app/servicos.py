@@ -29,10 +29,16 @@ def _novo_protocolo(db) -> str:
     raise RuntimeError("Não foi possível gerar protocolo único.")
 
 
-def cotacoes_recentes_do_cpf(db, cpf_indice: str) -> int:
+def cotacoes_recentes_do_cpf(db, cofre, cpf_indice: str, email: str) -> tuple[int, int]:
+    """Pedidos das últimas 24 h com este CPF: (todos, só os com este mesmo e-mail).
+
+    O limite diário vale para o par CPF + e-mail; o total só por CPF tem um teto maior.
+    """
     limite = agora() - timedelta(hours=24)
-    return db.scalar(select(func.count(Lead.id)).where(
-        Lead.cpf_indice == cpf_indice, Lead.criado_em >= limite)) or 0
+    cifrados = db.scalars(select(Lead.email_enc).where(
+        Lead.cpf_indice == cpf_indice, Lead.criado_em >= limite)).all()
+    mesmo_email = sum(1 for c in cifrados if c and cofre.decifrar(c) == email)
+    return len(cifrados), mesmo_email
 
 
 def criar_lead(db, cofre, cfg, dados, ip: str | None, ua: str | None) -> str:

@@ -159,6 +159,8 @@ class Config:
     sessao_maxima_horas: int
     limite_cotacoes_ip_hora: int
     limite_cotacoes_cpf_dia: int
+    # Teto diário só por CPF (com qualquer e-mail). Maior que o limite por CPF + e-mail.
+    limite_cotacoes_cpf_teto_dia: int = 10
     # Hospedagem na Vercel: o IP do visitante vem no X-Forwarded-For (a Vercel reescreve esse
     # cabeçalho, então o visitante não consegue forjá-lo) e a rotina diária chega pelo Cron.
     na_vercel: bool = False
@@ -254,6 +256,7 @@ def carregar_config(validar_producao: bool = True) -> Config:
         sessao_maxima_horas=_inteiro("SESSAO_MAXIMA_HORAS", 8, 1, 24),
         limite_cotacoes_ip_hora=_inteiro("LIMITE_COTACOES_IP_HORA", 5, 1, 1000),
         limite_cotacoes_cpf_dia=_inteiro("LIMITE_COTACOES_CPF_DIA", 3, 1, 100),
+        limite_cotacoes_cpf_teto_dia=_inteiro("LIMITE_COTACOES_CPF_TETO_DIA", 10, 1, 1000),
         na_vercel=os.environ.get("VERCEL") == "1",
         cron_secret=(os.environ.get("CRON_SECRET") or "").strip() or None,
         senha_teste=(os.environ.get("SENHA_TESTE") or "").strip() or None,
@@ -270,6 +273,8 @@ def carregar_config(validar_producao: bool = True) -> Config:
     )
     if cfg.senha_teste is not None and len(cfg.senha_teste) < 12:
         raise ConfigInvalida("SENHA_TESTE precisa ter pelo menos 12 caracteres (ou ser removida).")
+    if cfg.limite_cotacoes_cpf_teto_dia < cfg.limite_cotacoes_cpf_dia:
+        raise ConfigInvalida("LIMITE_COTACOES_CPF_TETO_DIA precisa ser maior ou igual a LIMITE_COTACOES_CPF_DIA.")
     if cfg.smtp_seguranca not in {"starttls", "ssl"}:
         raise ConfigInvalida("SMTP_SEGURANCA deve ser starttls (porta 587) ou ssl (porta 465).")
     if cfg.smtp_host and not cfg.email_remetente:

@@ -138,6 +138,12 @@ CSP_ADMIN = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src '
 LIMITE_CORPO_COTACAO = 8 * 1024
 LIMITE_CORPO_ADMIN = 8 * 1024
 
+# Página "Seus dados". O limite por CPF + e-mail é o que vale para a mesma pessoa; o teto só por CPF
+# é maior, para que envios feitos com o CPF de outra pessoa não bloqueiem o pedido do titular.
+TITULAR_POR_IP_HORA = 5
+TITULAR_POR_CPF_EMAIL_DIA = 3
+TITULAR_POR_CPF_DIA = 10
+
 
 class NaoEncontrado(HTTPException):
     def __init__(self) -> None:
@@ -310,12 +316,23 @@ def criar_app(cfg: Config | None = None) -> FastAPI:
                 raise HTTPException(status_code=422, detail={"erro": "Dados inválidos.", "campos": campos})
         return _ler
 
+    def recusa_publica(request: Request):
+        """Formato e origem de uma rota pública, conferidos antes de qualquer contagem de limite.
+
+        Assim, um pedido vindo de outro site, ou fora do formato, é recusado sem gastar a cota
+        de quem usa o site de verdade. Devolve a resposta de erro, ou None se estiver tudo certo.
+        """
+        if not _e_json(request):
+            return _erro("Envie os dados em JSON.", 415)
+        if not origem_ok(request):
+            return _erro("Requisição recusada.", 403)
+        return None
+
     async def corpo_publico(request: Request, modelo, limite: int = 4096):
         """Lê e valida um JSON de rota pública. Devolve (dados, resposta_de_erro)."""
-        if not _e_json(request):
-            return None, _erro("Envie os dados em JSON.", 415)
-        if not origem_ok(request):
-            return None, _erro("Requisição recusada.", 403)
+        recusa = recusa_publica(request)
+        if recusa is not None:
+            return None, recusa
         bruto = await _ler_corpo(request, limite)
         if bruto is None:
             return None, _erro("Conteúdo grande demais.", 413)
@@ -447,7 +464,8 @@ def criar_app(cfg: Config | None = None) -> FastAPI:
 
         def salvar():
             with fabrica() as db:
-                if servicos.cotacoes_recentes_do_cpf(db, cofre.indice(dados.cpf)) >= cfg.limite_cotacoes_cpf_dia:
+                do_cpf, mesmo_email = servicos.cotacoes_recentes_do_cpf(db, cofre, cofre.indice(dados.cpf), dados.email)
+                if mesmo_email >= cfg.limite_cotacoes_cpf_dia or do_cpf >= cfg.limite_cotacoes_cpf_teto_dia:
                     return None
                 protocolo = servicos.criar_lead(db, cofre, cfg, dados, ip, request.headers.get("user-agent"))
                 db.commit()
@@ -465,13 +483,18 @@ def criar_app(cfg: Config | None = None) -> FastAPI:
     @app.post("/api/meus-dados", include_in_schema=False)
     async def pedido_titular(request: Request):
         inicio = time.monotonic()
+        recusa = recusa_publica(request)
+        if recusa is not None:
+            return recusa
         ip = ip_cliente(request)
-        if not limitador.permitir(f"titular:ip:{ip}", 5, 3600):
+        if not limitador.permitir(f"titular:ip:{ip}", TITULAR_POR_IP_HORA, 3600):
             return _erro("Muitos pedidos em pouco tempo. Tente de novo mais tarde.", 429)
         dados, erro = await corpo_publico(request, PedidoTitular)
         if erro is not None:
             return erro
-        if not limitador.permitir(f"titular:cpf:{cofre.indice(dados.cpf)}", 3, 86400):
+        par = cofre.indice(f"{dados.cpf}|{dados.email}")
+        if not (limitador.permitir(f"titular:cpf-email:{par}", TITULAR_POR_CPF_EMAIL_DIA, 86400)
+                and limitador.permitir(f"titular:cpf:{cofre.indice(dados.cpf)}", TITULAR_POR_CPF_DIA, 86400)):
             return _erro("Já recebemos pedidos para este CPF hoje. Confira seu e-mail.", 429)
 
         def processar():
@@ -486,6 +509,8 @@ def criar_app(cfg: Config | None = None) -> FastAPI:
 
     @app.post("/api/meus-dados/abrir", include_in_schema=False)
     async def abrir_link_titular(request: Request):
+        if recusa_publica(request) is not None:
+            return _erro("Este link não vale mais. Peça um novo na página Seus dados.", 410)
         ip = ip_cliente(request)
         if not limitador.permitir(f"titular-link:ip:{ip}", 20, 3600):
             return _erro("Muitas tentativas. Tente de novo mais tarde.", 429)
@@ -503,6 +528,8 @@ def criar_app(cfg: Config | None = None) -> FastAPI:
 
     @app.post("/api/meus-dados/confirmar", include_in_schema=False)
     async def confirmar_titular(request: Request):
+        if recusa_publica(request) is not None:
+            return _erro("Este link não vale mais. Peça um novo na página Seus dados.", 410)
         ip = ip_cliente(request)
         if not limitador.permitir(f"titular-link:ip:{ip}", 20, 3600):
             return _erro("Muitas tentativas. Tente de novo mais tarde.", 429)
@@ -1011,6 +1038,8 @@ def criar_app(cfg: Config | None = None) -> FastAPI:
 
     @app.post(P + "/convite/abrir", include_in_schema=False, dependencies=[Depends(portao_admin)])
     async def abrir_convite(request: Request):
+        if recusa_publica(request) is not None:
+            return _erro("Este convite não vale mais. Peça um novo a quem convidou você.", 410)
         ip = ip_cliente(request)
         if not limitador.permitir(f"convite:ip:{ip}", 30, 900):
             return _erro("Muitas tentativas. Aguarde 15 minutos.", 429)
@@ -1033,6 +1062,8 @@ def criar_app(cfg: Config | None = None) -> FastAPI:
 
     @app.post(P + "/convite/aceitar", include_in_schema=False, dependencies=[Depends(portao_admin)])
     async def aceitar_convite(request: Request):
+        if recusa_publica(request) is not None:
+            return _erro("Confira a senha e o código de 6 números.", 422)
         ip = ip_cliente(request)
         if not limitador.permitir(f"convite:ip:{ip}", 30, 900):
             return _erro("Muitas tentativas. Aguarde 15 minutos.", 429)

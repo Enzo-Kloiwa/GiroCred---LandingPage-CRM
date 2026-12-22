@@ -209,3 +209,13 @@ def test_link_do_convite_nao_vai_para_o_registro_de_acesso(ctx):
     h = _admin(ctx)
     link = _convidar(ctx, h).json()["link"]
     assert re.search(r"/convite#[A-Za-z0-9_-]{40,}$", link)
+
+
+def test_pedido_de_outro_site_nao_gasta_o_limite_do_convite(ctx):
+    h = _admin(ctx)
+    segredo = _segredo(_convidar(ctx, h, email="bia@empresa.com.br").json()["link"])
+    for _ in range(31):
+        r = ctx.cliente.post(ADMIN_PATH + "/convite/abrir", content="x",
+                             headers={"Origin": "https://outro-site.example", "Content-Type": "text/plain"})
+        assert r.status_code == 410
+    assert _abrir(ctx, segredo).status_code == 200

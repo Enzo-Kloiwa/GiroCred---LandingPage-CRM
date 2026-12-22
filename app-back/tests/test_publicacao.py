@@ -54,6 +54,12 @@ def test_producao_recusa_campos_por_preencher(monkeypatch):
         config.carregar_config()
 
 
+def test_teto_por_cpf_nao_pode_ser_menor_que_o_limite(monkeypatch):
+    _ambiente_producao(monkeypatch, LIMITE_COTACOES_CPF_DIA="5", LIMITE_COTACOES_CPF_TETO_DIA="4")
+    with pytest.raises(ConfigInvalida, match="LIMITE_COTACOES_CPF_TETO_DIA"):
+        config.carregar_config()
+
+
 def _preparar(*args, cwd=RAIZ):
     return subprocess.run([sys.executable, "-m", "app.cli", "preparar-publicacao", *args],
                           cwd=cwd, capture_output=True, text=True, timeout=60)
